@@ -1,0 +1,90 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  profiles:
+    active: dev
+  application:
+    name: classicsage-platform
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+# ============================== MyBatis-Plus ==============================
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.classicsage.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      table-prefix: t_
+
+# ============================== 日志 ==============================
+logging:
+  level:
+    root: INFO
+    com.classicsage: DEBUG
+    org.springframework.data.neo4j: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+
+# ============================== 业务配置 ==============================
+classicsage:
+  # DeepSeek API 配置（API Key 请替换为真实值）
+  deepseek:
+    api-key: sk-xxxxxxxxxxxxxxxx
+    base-url: https://api.deepseek.com/v1/chat/completions
+    model: deepseek-chat
+    timeout-seconds: 180
+    max-tokens: 2000
+    temperature: 0.5
+
+  # Text2SQL 引擎配置
+  text2sql:
+    enabled: true
+    fallback-on-error: true
+    max-tokens: 1000
+    temperature: 0.3
+
+  # RAG 配置
+  rag:
+    chunk-min-size: 50
+    chunk-max-size: 300
+    top-k-default: 5
+    similarity-threshold: 0.01
+
+  # Multi-Agent 配置
+  agent:
+    timeout-seconds: 60
+    temperature-reader: 0.5
+    temperature-extractor: 0.5
+    temperature-reasoner: 0.7
+    temperature-writer: 0.5
+
+  # 限流配置（Lua 实现的滑动窗口）
+  rate-limit:
+    deepseek-per-minute: 60
+    upload-per-minute: 10
+
+  # Neo4j 同步开关（弱化使用）
+  neo4j-sync:
+    enabled: true
+    batch-size: 200
